@@ -11,3 +11,5 @@ build/
 .vscode
 .idea
 flatpak/generated-sources.json
+*.deb
+debian/pkg-root/usr/

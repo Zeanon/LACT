@@ -1,0 +1,10 @@
+Package: lact
+Version: 0.10.1-1
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: Local Build <user@localhost>
+Depends: libadwaita-1-0 (>= 1.5~beta), libc6 (>= 2.39), libcairo2 (>= 1.14.0), libdisplay-info3 (>= 0.3.0), libgcc-s1 (>= 4.2), libglib2.0-0t64 (>= 2.54.0), libgraphene-1.0-0 (>= 1.5.4), libgtk-4-1 (>= 4.9.2), libpango-1.0-0 (>= 1.50.3), libdrm2, libdrm-amdgpu1, hwdata, vulkan-tools, clinfo
+Description: Linux GPU configuration utility
+ LACT is a Linux GPU configuration utility with a graphical
+ interface and a background daemon.

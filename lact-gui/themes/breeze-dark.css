@@ -18,11 +18,11 @@
 @define-color content_view_bg_breeze #141618;
 
 /* Selection / accent */
-@define-color theme_selected_bg_color_breeze #3daee9;
+@define-color theme_selected_bg_color_breeze #eb3131;
 @define-color theme_selected_fg_color_breeze #fcfcfc;
-@define-color theme_hovering_selected_bg_color_breeze #3daee9;
-@define-color theme_view_hover_decoration_color_breeze #3daee9;
-@define-color theme_view_active_decoration_color_breeze #3daee9;
+@define-color theme_hovering_selected_bg_color_breeze #eb3131;
+@define-color theme_view_hover_decoration_color_breeze #eb3131;
+@define-color theme_view_active_decoration_color_breeze #eb3131;
 
 /* Insensitive */
 @define-color insensitive_bg_color_breeze #1d2023;
@@ -37,7 +37,7 @@
 @define-color theme_unfocused_text_color_breeze #fcfcfc;
 @define-color theme_unfocused_bg_color_breeze #202326;
 @define-color theme_unfocused_base_color_breeze #141618;
-@define-color theme_unfocused_selected_bg_color_alt_breeze #3daee9;
+@define-color theme_unfocused_selected_bg_color_alt_breeze #eb3131;
 @define-color theme_unfocused_selected_bg_color_breeze rgba(61, 174, 233, 0.5);
 @define-color theme_unfocused_selected_fg_color_breeze #fcfcfc;
 @define-color theme_unfocused_view_text_color_breeze rgba(229, 229, 229, 0.35);
@@ -55,8 +55,8 @@
 
 /* Buttons */
 @define-color theme_button_background_normal_breeze #292c30;
-@define-color theme_button_decoration_hover_breeze #3daee9;
-@define-color theme_button_decoration_focus_breeze #3daee9;
+@define-color theme_button_decoration_hover_breeze #eb3131;
+@define-color theme_button_decoration_focus_breeze #eb3131;
 @define-color theme_button_foreground_normal_breeze #fcfcfc;
 @define-color theme_button_foreground_active_breeze #fcfcfc;
 @define-color theme_button_background_insensitive_breeze rgba(37, 40, 44, 0.35);
@@ -65,8 +65,8 @@
 @define-color theme_button_foreground_insensitive_breeze rgba(229, 229, 229, 0.35);
 @define-color theme_button_foreground_active_insensitive_breeze rgba(229, 229, 229, 0.35);
 @define-color theme_button_background_backdrop_breeze #292c30;
-@define-color theme_button_decoration_hover_backdrop_breeze #3daee9;
-@define-color theme_button_decoration_focus_backdrop_breeze #3daee9;
+@define-color theme_button_decoration_hover_backdrop_breeze #eb3131;
+@define-color theme_button_decoration_focus_backdrop_breeze #eb3131;
 @define-color theme_button_foreground_backdrop_breeze #fcfcfc;
 @define-color theme_button_foreground_active_backdrop_breeze #fcfcfc;
 @define-color theme_button_background_backdrop_insensitive_breeze rgba(37, 40, 44, 0.35);

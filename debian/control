@@ -1,0 +1,22 @@
+Source: lact
+Section: utils
+Priority: optional
+Maintainer: Local Debian Build <root@localhost>
+Build-Depends:
+ debhelper-compat (= 13),
+ cargo,
+ rustc,
+ pkg-config,
+ libgtk-4-dev,
+ libadwaita-1-dev,
+ libdrm-dev,
+ libdisplay-info-dev
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: lact
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: GPU control utility
+ LACT is a Linux GPU configuration utility with a graphical interface
+ and a background daemon.

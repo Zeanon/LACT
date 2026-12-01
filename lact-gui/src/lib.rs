@@ -18,7 +18,7 @@ use i18n_embed::{
 use lact_schema::{args::GuiArgs, i18n};
 use relm4::{
     RelmApp, SharedState,
-    gtk::{glib, glib::MainContext},
+    gtk::{self, gdk, glib, glib::MainContext, prelude::*},
 };
 use rust_embed::RustEmbed;
 use tracing::metadata::LevelFilter;
@@ -102,11 +102,35 @@ pub fn run(args: GuiArgs) -> anyhow::Result<()> {
         tracing::warn!(%language, "Could not apply saved language: {err:#}");
     }
 
-    RelmApp::new(APP_ID)
-        .with_broker(&APP_BROKER)
+    let app = RelmApp::new(APP_ID);
+    use_desktop_entry_window_icons();
+    app.with_broker(&APP_BROKER)
         .with_args(vec![])
         .run_async::<AppModel>(args);
     Ok(())
+}
+
+/// GTK sends the window icon to Wayland compositors as a small bitmap, which gets upscaled
+/// in task switchers. Without it, the compositor uses the icon from the desktop entry.
+fn use_desktop_entry_window_icons() {
+    fn clear_on_realize(window: &gtk::Window) {
+        // Connected handlers run after GTK has assigned the icon during realization
+        window.connect_realize(|window| {
+            if WidgetExt::display(window).type_().name() == "GdkWaylandDisplay"
+                && let Some(toplevel) = window.surface().and_dynamic_cast::<gdk::Toplevel>().ok()
+            {
+                toplevel.set_icon_list(&[]);
+            }
+        });
+    }
+
+    gtk::Window::toplevels().connect_items_changed(|windows, position, _, added| {
+        for i in position..position + added {
+            if let Some(window) = windows.item(i).and_downcast::<gtk::Window>() {
+                clear_on_realize(&window);
+            }
+        }
+    });
 }
 
 fn select_language(

@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+# Restart a running daemon so it uses the newly installed binary.
+if [ "$1" = "configure" ] && [ -d /run/systemd/system ]; then
+    systemctl daemon-reload || true
+    # try-restart leaves a stopped service stopped
+    systemctl try-restart lactd.service || true
+fi
+
+exit 0
