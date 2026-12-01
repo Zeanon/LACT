@@ -62,6 +62,15 @@ pub fn apply_theme(theme: AppTheme) -> anyhow::Result<()> {
         AppTheme::Breeze => Some(breeze_css()),
     };
 
+    // Breeze follows the system icon theme, every other theme uses Adwaita icons
+    if let Some(settings) = gtk::Settings::default() {
+        if theme_css.is_some() {
+            settings.reset_property("gtk-icon-theme-name");
+        } else {
+            settings.set_gtk_icon_theme_name(Some("Adwaita"));
+        }
+    }
+
     if let Some(css) = theme_css {
         let provider = gtk::CssProvider::new();
         #[allow(deprecated)]

@@ -196,7 +196,8 @@ impl relm4::Component for GraphsWindow {
     ) {
         match msg {
             GraphsWindowMsg::Show => {
-                root.set_visible(true);
+                // Shows the window if hidden and raises it if it is already open (or minimized)
+                root.present();
                 self.update_plots_layout();
             }
             GraphsWindowMsg::VramClockRatio(ratio) => {

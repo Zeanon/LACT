@@ -28,3 +28,21 @@
 .page-detach-button:focus-visible {
     opacity: 1;
 }
+
+/* Header bar buttons: no focus frame left behind after clicking, and the
+ * highlight follows the shape of the button (circle for the window controls) */
+headerbar button:focus,
+headerbar button:focus-visible {
+    outline-color: transparent;
+}
+
+/* The circle itself is drawn by the button's image, so the button box must not add a
+ * second, larger highlight around it */
+headerbar windowcontrols button,
+headerbar windowcontrols button:hover,
+headerbar windowcontrols button:active,
+headerbar windowcontrols button:checked {
+    border-radius: 9999px;
+    background: none;
+    box-shadow: none;
+}

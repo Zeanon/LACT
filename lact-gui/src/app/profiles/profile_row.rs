@@ -2,7 +2,7 @@ use crate::I18N;
 use crate::app::profiles::ProfileSelectorMsg;
 use crate::app::utils::dnd::DynamicIndexValue;
 use crate::app::{APP_BROKER, msg::AppMsg};
-use gtk::{gdk, graphene, pango, prelude::*};
+use gtk::{gdk, gio, graphene, pango, prelude::*};
 use i18n_embed_fl::fl;
 use lact_schema::{ProfileRule, config::ProfileHooks};
 use relm4::{
@@ -50,7 +50,8 @@ impl FactoryComponent for ProfileRow {
             set_margin_all: 5,
 
             gtk::Image {
-                set_icon_name: Some("list-drag-handle-symbolic"),
+                // Adwaita and Breeze name this icon differently
+                set_from_gicon: &gio::ThemedIcon::from_names(&["list-drag-handle-symbolic", "drag-handle-symbolic"]),
                 set_opacity: if matches!(self.row, ProfileRowType::Profile { .. }) { 1.0 } else { 0.0 },
                 add_css_class: css::DIM_LABEL,
 

@@ -341,13 +341,13 @@ headerbar button:not(.suggested-action):not(.destructive-action):checked {
 }
 
 headerbar button:not(.suggested-action):not(.destructive-action):hover {
-  outline-color: @theme_button_decoration_hover_breeze;
+  outline-color: transparent;
   color: @theme_titlebar_foreground_breeze;
   background-color: alpha(@theme_button_foreground_normal_breeze, 0.08);
 }
 
 headerbar button:not(.suggested-action):not(.destructive-action):active {
-  outline-color: @theme_button_decoration_hover_breeze;
+  outline-color: transparent;
   background-color: alpha(@theme_button_decoration_hover_breeze, 0.333);
 }
 
