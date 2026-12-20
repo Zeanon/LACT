@@ -1,4 +1,4 @@
-use lact_schema::DeviceStats;
+use lact_schema::{DeviceStats, TemperatureKey};
 use serde::{Deserialize, Serialize};
 use std::{borrow::Cow, collections::BTreeMap};
 
@@ -23,7 +23,7 @@ impl StatsData {
         for (name, temperature) in &stats.temps {
             if let Some(value) = temperature.value.current {
                 self.stats
-                    .entry(StatType::Temperature(name.to_owned()))
+                    .entry(StatType::Temperature(name.clone()))
                     .or_default()
                     .push((timestamp, value.into()));
             }
@@ -75,10 +75,7 @@ impl StatsData {
             (StatType::PowerCap, stats.power.cap_current),
             (
                 StatType::FanPwm,
-                stats
-                    .fan
-                    .pwm_current
-                    .map(|val| (val as f64) / u8::MAX as f64 * 100.0),
+                stats.fan.pwm_current.map(|val| f64::from(val) * 100.0),
             ),
             (
                 StatType::FanRpm,
@@ -227,7 +224,7 @@ pub enum StatType {
     GpuClock,
     GpuTargetClock,
     GpuUsage,
-    Temperature(String),
+    Temperature(TemperatureKey),
     FanRpm,
     FanPwm,
     PowerCurrent,

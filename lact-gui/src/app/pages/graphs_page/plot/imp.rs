@@ -1,7 +1,6 @@
+use super::super::stat::{StatType, StatsData};
 use super::PlotColorScheme;
 use super::render_thread::{RenderRequest, RenderThread};
-use crate::app::graphs_window::stat::StatType;
-use crate::app::graphs_window::stat::StatsData;
 use glib::Properties;
 use gtk::gdk::MemoryTexture;
 use gtk::{glib, pango, prelude::*, subclass::prelude::*};
@@ -111,7 +110,7 @@ impl Plot {
 }
 #[cfg(feature = "bench")]
 mod benches {
-    use crate::app::graphs_window::{
+    use crate::app::pages::graphs_page::{
         plot::{
             PlotColorScheme,
             render_thread::{RenderRequest, process_request},
@@ -188,9 +187,9 @@ mod benches {
                     fan: FanStats {
                         control_enabled: false,
                         pmfw_info: PmfwInfo::default(),
-                        pwm_current: Some(0),
-                        pwm_max: Some(255),
-                        pwm_min: Some(0),
+                        pwm_current: Some(0.0),
+                        pwm_max: Some(1.0),
+                        pwm_min: Some(0.0),
                         speed_current: Some(0),
                         speed_max: Some(3400),
                         speed_min: Some(0),
@@ -211,7 +210,7 @@ mod benches {
                         sensors: HashMap::new(),
                     },
                     temps: IndexMap::from([(
-                        "edge".to_owned(),
+                        "edge".into(),
                         TemperatureEntry {
                             value: Temperature {
                                 crit: Some(100.0),

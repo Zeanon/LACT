@@ -1,7 +1,7 @@
 use super::PlotColorScheme;
 use super::cubic_spline::cubic_spline_interpolation;
 use super::to_texture_ext::ToTextureExt;
-use crate::app::graphs_window::stat::{StatType, StatsData};
+use crate::app::pages::graphs_page::stat::{StatType, StatsData};
 use crate::app::utils::formatting;
 use anyhow::Context;
 use cairo::{Context as CairoContext, ImageSurface};
@@ -220,7 +220,7 @@ const Y_AXIS_HEADROOM: f64 = 1.1;
 /// Round the value up to two significant digits.
 fn nice_upper_bound(value: f64) -> f64 {
     let magnitude = 10f64.powf(value.log10().floor() - 1.0);
-    (value / magnitude).ceil() * magnitude
+    ((value / magnitude).ceil() * magnitude).round()
 }
 
 /// Interpolate a series using a fixed number of points per spline segment.
@@ -464,7 +464,7 @@ mod tests {
 
     #[test]
     fn test_stat_label() {
-        let stat = crate::app::graphs_window::stat::StatType::Temperature("edge".into());
+        let stat = crate::app::pages::graphs_page::stat::StatType::Temperature("edge".into());
 
         assert_eq!(
             stat_label(&stat, (50.0, 60.0, 55.0), true),

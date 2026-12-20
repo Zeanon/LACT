@@ -14,13 +14,13 @@ use amdgpu_sysfs::{gpu_handle::power_profile_mode::PowerProfileModesTable, hw_mo
 use anyhow::{Context, Error, anyhow, bail, ensure};
 use futures::future::LocalBoxFuture;
 use indexmap::IndexMap;
-use lact_schema::FanControlMode::Static;
 use lact_schema::{
     ClocksInfo, ClocksTable, ClockspeedStats, DeviceApiInfo, DeviceFlag, DeviceInfo, DeviceStats,
     DeviceType, DrmInfo, FanControlMode, FanStats, IntelClocksTable, LinkInfo, PowerState,
     PowerStates, PowerStats, ProcessList, ProcessUtilizationType, TemperatureEntry, VoltageStats,
     VramStats, config::GpuConfig,
 };
+use lact_schema::{FanControlMode::Static, TemperatureKey};
 use lact_schema::{FanCurveMap, config::FanCurve};
 use std::{
     borrow::Cow,
@@ -338,10 +338,10 @@ impl IntelGpuController {
         }
     }
 
-    fn get_temperatures(&self) -> IndexMap<String, TemperatureEntry> {
+    fn get_temperatures(&self) -> IndexMap<TemperatureKey, TemperatureEntry> {
         self.read_hwmon_files::<f32>("temp", "_input")
             .map(|(temp, file)| {
-                let mut key = None;
+                let mut key: Option<String> = None;
                 if let Some(filename) = file.to_str()
                     && let Some(base_filename) = filename.strip_suffix("_input")
                 {
@@ -352,8 +352,6 @@ impl IntelGpuController {
                     }
                 }
 
-                let key = key.unwrap_or_else(|| "gpu".to_owned());
-
                 let value = Temperature {
                     current: Some(temp / 1000.0),
                     crit: None,
@@ -361,8 +359,14 @@ impl IntelGpuController {
                 };
                 let entry = TemperatureEntry {
                     value,
-                    primary: PRIMARY_TEMP_LABELS.contains(&key.as_str()),
+                    primary: key
+                        .as_deref()
+                        .is_none_or(|key| PRIMARY_TEMP_LABELS.contains(&key)),
                     display_only: true,
+                };
+                let key = match key {
+                    Some(value) => TemperatureKey::Other(value),
+                    None => TemperatureKey::Edge,
                 };
                 (key, entry)
             })
@@ -831,10 +835,16 @@ impl GpuController for IntelGpuController {
                 if let Some(ref settings) = config.fan_control_settings {
                     match settings.mode {
                         lact_schema::FanControlMode::Static => {
-                            self.set_fans_static_speed(settings.static_speed)?;
+                            self.set_fans_static_speed(
+                                settings
+                                    .static_speed
+                                    .context("Static fan speed not provided")?,
+                            )?;
                         }
                         lact_schema::FanControlMode::Curve => {
-                            self.apply_fan_curve(&settings.curve)?;
+                            self.apply_fan_curve(
+                                settings.curve.as_ref().context("Fan curve not provided")?,
+                            )?;
                         }
                     }
                 }
@@ -1020,10 +1030,11 @@ fn truncate_effective_curve(
 
     if let Some(config) = config
         && let Some(fan_settings) = &config.fan_control_settings
-        && !fan_settings.curve.0.is_empty()
-        && fan_settings.curve.0.len() > effective_len
+        && let Some(curve) = &fan_settings.curve
+        && !curve.0.is_empty()
+        && curve.0.len() > effective_len
     {
-        effective_len = fan_settings.curve.0.len();
+        effective_len = curve.0.len();
     }
 
     all_points.truncate(effective_len);
@@ -1192,13 +1203,13 @@ drm-engine-capacity-ccs:        4\
                 ],
                 Some(&GpuConfig {
                     fan_control_settings: Some(FanControlSettings {
-                        curve: FanCurve(BTreeMap::from([
+                        curve: Some(FanCurve(BTreeMap::from([
                             (40, 0.0),
                             (50, 0.2),
                             (60, 0.7),
                             (80, 1.0),
                             (81, 1.0),
-                        ])),
+                        ]))),
                         ..Default::default()
                     }),
                     ..Default::default()
