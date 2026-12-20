@@ -13,3 +13,4 @@ build/
 flatpak/generated-sources.json
 *.deb
 debian/pkg-root/usr/
+/bin/
