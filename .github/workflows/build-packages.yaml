@@ -120,6 +120,7 @@ jobs:
         path: io.github.ilya_zlobintsev.LACT.flatpak
         
   build-docker:
+    if: false # disabled in this fork
     runs-on: ubuntu-latest
     steps:
       - name: Log into GHCR
@@ -152,7 +153,7 @@ jobs:
   create-test-release:
     needs: [build-packages, build-flatpak]
     runs-on: ubuntu-latest
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/master')
+    if: false # disabled in this fork
 
     steps:
       - name: Checkout repository
@@ -185,7 +186,7 @@ jobs:
   create-stable-release:
     needs: [build-packages, build-flatpak]
     runs-on: ubuntu-latest
-    if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/'))
+    if: false # disabled in this fork
 
     steps:
       - name: Checkout repository

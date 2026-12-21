@@ -5,6 +5,8 @@ runs:
   steps:
     - name: Install dependencies
       run: |
+        # Nothing here comes from Microsoft's repositories, but their outages fail apt-get update
+        { grep -l packages.microsoft.com /etc/apt/sources.list.d/* || true; } | xargs -r sudo rm -f
         sudo apt-get update
         sudo apt-get install -y libgtk-4-dev pkg-config libvulkan-dev libdrm-dev curl fuse3 libfuse-dev libadwaita-1-dev libdisplay-info-dev clang
       shell: bash
